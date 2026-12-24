@@ -1,0 +1,39 @@
+GUMROAD LISTING — prepared aboard the package (placed on delivery)
+==================================================================
+Product:  Captain Rick's Character Generator
+Price:    $0.99
+Cover:    captain-rick-pointing.jpg (the Captain's picture)
+File:     captain-ricks-character-generator-package.zip
+Demo:     NONE — one product, per the Captain's ruling.
+
+TITLE
+Captain Rick's Character Generator — by AARPOTECH
+
+DESCRIPTION
+A random character generator with a data sheet. That's all it is —
+and it does it right.
+
+Press the big ROLL button and the dice decide everything: ability
+scores rolled 4d6 (drop the lowest, the actual dice shown), race and
+class coming up by the roll, and a clean data sheet filling in from
+the numbers that fall — racial ability increases, modifiers, hit
+points, proficiency bonus, saving throws, speed, languages, traits.
+
+• The full dice set — d4, d6, d8, d10, d12, d20, percentile d100 —
+  with animated tumbling dice. The number they settle on is the true
+  roll, generated first. No rigged landings.
+• Saves up to 10 characters — ten roster slots, save / load /
+  delete, the count shown honest. Slot 11 doesn't exist.
+• Built on the SRD 5.1 (5E compatible), rules studied from the
+  document itself — the dice table and rules study ride in the
+  package.
+• Works in any browser — iPhone and Android included — plus a
+  Python core you can read, every line, in the package.
+• Free updates, by update package, for the life of the program.
+
+99 cents out the door. No demo. Buy it once — it's yours.
+
+Game content from the System Reference Document 5.1 by Wizards of
+the Coast LLC, CC-BY-4.0 (attribution in the package). Not
+affiliated with or endorsed by Wizards of the Coast.
+Captain Rick's Character Generator, by AARPOTECH.

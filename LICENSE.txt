@@ -1,0 +1,52 @@
+CAPTAIN RICK'S CHARACTER GENERATOR — AARPOTECH ATTRIBUTION LICENSE
+
+Copyright (c) 2026 AARPOTECH.
+All rights reserved except as granted below.
+
+THE NAME CLAUSE (the heart of this license)
+The name of the inventor — AARPOTECH — and the
+name AARPOTECH ride on this work permanently. Any use,
+copy, modification, product, publication, or derivative work
+built on Captain Rick's Character Generator, in whole
+or in part, must carry the credit, visibly and unaltered:
+
+    "Captain Rick's Character Generator, by AARPOTECH"
+
+The credit requirement flows downstream: every subsequent
+work built on a work built on this program carries the same
+credit, on the same terms. The name is never bought off,
+stripped, renamed, or separated from the work. Use of this
+work without the credit terminates this license automatically,
+and any further use is infringement.
+
+WHAT IS GRANTED
+Permission is granted to use, study, copy, modify, and build
+upon this work, including for commercial purposes, provided
+the Name Clause above is honored in full and this license
+text accompanies the work or is linked from it wherever the
+work is distributed.
+
+WHAT IS NOT GRANTED
+No right is granted to claim authorship or invention of
+Captain Rick's Character Generator or of any part
+of its design. No patent rights are granted or implied by
+this license; patent rights, if any, are held separately by
+the inventor. The names "Captain Rick's Character Generator" and
+"AARPOTECH" may not be used to imply endorsement
+of any product or work the inventor has not endorsed.
+
+GAME CONTENT — NOT OURS, AND NOT UNDER THIS LICENSE
+The game content in this program (races, classes, rules) comes
+from the System Reference Document 5.1 by Wizards of the Coast
+LLC, licensed under CC-BY-4.0 — see SRD-ATTRIBUTION.txt. Third-
+party artwork and icons carry their own licenses — see
+ASSETS-AND-LICENSES.txt. This license covers AARPOTECH's own
+work: the program, the panel, and the design.
+
+AS-IS
+This work is provided as-is, without warranty of any kind.
+
+Inventor: AARPOTECH, Lansing, Michigan
+Business: AARPOTECH (est. 2002)
+Design motto: "What it wants to be."
+Recorded: December 23, 2026

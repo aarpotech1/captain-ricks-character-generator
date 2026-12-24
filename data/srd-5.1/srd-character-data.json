@@ -1,0 +1,334 @@
+{
+ "source": "System Reference Document 5.1 (SRD 5.1), Wizards of the Coast LLC \u2014 CC-BY-4.0. Data compiled from the 5e-database (5e-bits), MIT License.",
+ "races": [
+  {
+   "index": "dwarf",
+   "name": "Dwarf",
+   "speed": 25,
+   "size": "Medium",
+   "ability_bonuses": [
+    {
+     "ability": "CON",
+     "bonus": 2
+    }
+   ],
+   "languages": [
+    "Common",
+    "Dwarvish"
+   ],
+   "traits": [
+    "Darkvision",
+    "Dwarven Resilience",
+    "Stonecunning",
+    "Dwarven Combat Training",
+    "Tool Proficiency"
+   ]
+  },
+  {
+   "index": "elf",
+   "name": "Elf",
+   "speed": 30,
+   "size": "Medium",
+   "ability_bonuses": [
+    {
+     "ability": "DEX",
+     "bonus": 2
+    }
+   ],
+   "languages": [
+    "Common",
+    "Elvish"
+   ],
+   "traits": [
+    "Darkvision",
+    "Fey Ancestry",
+    "Trance",
+    "Keen Senses"
+   ]
+  },
+  {
+   "index": "halfling",
+   "name": "Halfling",
+   "speed": 25,
+   "size": "Small",
+   "ability_bonuses": [
+    {
+     "ability": "DEX",
+     "bonus": 2
+    }
+   ],
+   "languages": [
+    "Common",
+    "Halfling"
+   ],
+   "traits": [
+    "Brave",
+    "Halfling Nimbleness",
+    "Lucky"
+   ]
+  },
+  {
+   "index": "human",
+   "name": "Human",
+   "speed": 30,
+   "size": "Medium",
+   "ability_bonuses": [
+    {
+     "ability": "STR",
+     "bonus": 1
+    },
+    {
+     "ability": "DEX",
+     "bonus": 1
+    },
+    {
+     "ability": "CON",
+     "bonus": 1
+    },
+    {
+     "ability": "INT",
+     "bonus": 1
+    },
+    {
+     "ability": "WIS",
+     "bonus": 1
+    },
+    {
+     "ability": "CHA",
+     "bonus": 1
+    }
+   ],
+   "languages": [
+    "Common"
+   ],
+   "traits": []
+  },
+  {
+   "index": "dragonborn",
+   "name": "Dragonborn",
+   "speed": 30,
+   "size": "Medium",
+   "ability_bonuses": [
+    {
+     "ability": "STR",
+     "bonus": 2
+    },
+    {
+     "ability": "CHA",
+     "bonus": 1
+    }
+   ],
+   "languages": [
+    "Common",
+    "Draconic"
+   ],
+   "traits": [
+    "Draconic Ancestry",
+    "Breath Weapon",
+    "Damage Resistance"
+   ]
+  },
+  {
+   "index": "gnome",
+   "name": "Gnome",
+   "speed": 25,
+   "size": "Small",
+   "ability_bonuses": [
+    {
+     "ability": "INT",
+     "bonus": 2
+    }
+   ],
+   "languages": [
+    "Common",
+    "Gnomish"
+   ],
+   "traits": [
+    "Darkvision",
+    "Gnome Cunning"
+   ]
+  },
+  {
+   "index": "half-elf",
+   "name": "Half-Elf",
+   "speed": 30,
+   "size": "Medium",
+   "ability_bonuses": [
+    {
+     "ability": "CHA",
+     "bonus": 2
+    }
+   ],
+   "languages": [
+    "Common",
+    "Elvish"
+   ],
+   "traits": [
+    "Darkvision",
+    "Fey Ancestry",
+    "Skill Versatility"
+   ]
+  },
+  {
+   "index": "half-orc",
+   "name": "Half-Orc",
+   "speed": 30,
+   "size": "Medium",
+   "ability_bonuses": [
+    {
+     "ability": "STR",
+     "bonus": 2
+    },
+    {
+     "ability": "CON",
+     "bonus": 1
+    }
+   ],
+   "languages": [
+    "Common",
+    "Orc"
+   ],
+   "traits": [
+    "Darkvision",
+    "Savage Attacks",
+    "Relentless Endurance",
+    "Menacing"
+   ]
+  },
+  {
+   "index": "tiefling",
+   "name": "Tiefling",
+   "speed": 30,
+   "size": "Medium",
+   "ability_bonuses": [
+    {
+     "ability": "INT",
+     "bonus": 1
+    },
+    {
+     "ability": "CHA",
+     "bonus": 2
+    }
+   ],
+   "languages": [
+    "Common",
+    "Infernal"
+   ],
+   "traits": [
+    "Darkvision",
+    "Hellish Resistance",
+    "Infernal Legacy"
+   ]
+  }
+ ],
+ "classes": [
+  {
+   "index": "barbarian",
+   "name": "Barbarian",
+   "hit_die": 12,
+   "saving_throws": [
+    "STR",
+    "CON"
+   ]
+  },
+  {
+   "index": "bard",
+   "name": "Bard",
+   "hit_die": 8,
+   "saving_throws": [
+    "DEX",
+    "CHA"
+   ]
+  },
+  {
+   "index": "cleric",
+   "name": "Cleric",
+   "hit_die": 8,
+   "saving_throws": [
+    "WIS",
+    "CHA"
+   ]
+  },
+  {
+   "index": "druid",
+   "name": "Druid",
+   "hit_die": 8,
+   "saving_throws": [
+    "INT",
+    "WIS"
+   ]
+  },
+  {
+   "index": "fighter",
+   "name": "Fighter",
+   "hit_die": 10,
+   "saving_throws": [
+    "STR",
+    "CON"
+   ]
+  },
+  {
+   "index": "monk",
+   "name": "Monk",
+   "hit_die": 8,
+   "saving_throws": [
+    "STR",
+    "DEX"
+   ]
+  },
+  {
+   "index": "paladin",
+   "name": "Paladin",
+   "hit_die": 10,
+   "saving_throws": [
+    "WIS",
+    "CHA"
+   ]
+  },
+  {
+   "index": "ranger",
+   "name": "Ranger",
+   "hit_die": 10,
+   "saving_throws": [
+    "STR",
+    "DEX"
+   ]
+  },
+  {
+   "index": "rogue",
+   "name": "Rogue",
+   "hit_die": 8,
+   "saving_throws": [
+    "DEX",
+    "INT"
+   ]
+  },
+  {
+   "index": "sorcerer",
+   "name": "Sorcerer",
+   "hit_die": 6,
+   "saving_throws": [
+    "CON",
+    "CHA"
+   ]
+  },
+  {
+   "index": "warlock",
+   "name": "Warlock",
+   "hit_die": 8,
+   "saving_throws": [
+    "WIS",
+    "CHA"
+   ]
+  },
+  {
+   "index": "wizard",
+   "name": "Wizard",
+   "hit_die": 6,
+   "saving_throws": [
+    "INT",
+    "WIS"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+ASSETS AND THEIR LICENSES — every outside thing in this package,
+named, with the license it was verified under before it came home.
+
+1. GAME CONTENT — System Reference Document 5.1 (SRD 5.1)
+   By Wizards of the Coast LLC. License: Creative Commons
+   Attribution 4.0 International (CC-BY-4.0), verified from the
+   Legal Information page of the SRD document itself
+   (data/srd-5.1/SRD_CC_v5.1.pdf, downloaded from Wizards of the
+   Coast, 2026-12-23) and from Wizards' own SRD FAQ.
+   Attribution: SRD-ATTRIBUTION.txt (their required statement,
+   verbatim, and nothing added beyond it, as they ask).
+
+2. CHARACTER DATA (machine-readable) — the 5e-database (5e-bits)
+   data/srd-5.1/srd-character-data.json — races, classes, ability
+   increases, hit dice, compiled from the SRD 5.1 dataset at
+   github.com/5e-bits/5e-database. License: MIT
+   (data/srd-5.1/5E-DATABASE-MIT-LICENSE.txt, read in the
+   downloaded repo before use).
+
+3. ICONS — game-icons.net (18 SVG icons in assets/icons/)
+   License: Creative Commons Attribution 3.0 (CC BY 3.0),
+   verified from the project's own license.txt in the
+   game-icons/icons repository ("Icons provided under the
+   Creative Commons 3.0 BY or CC0 if mentioned below") and the
+   site's About page. Attribution, in the form the authors ask:
+   "Icons made by Lorc and Delapouite. Available on
+   https://game-icons.net"
+   The full author list rides at assets/icons/GAME-ICONS-LICENSE.txt.
+   Icons used: dice-twenty-faces-twenty, rolling-dices,
+   perspective-dice-six-faces-random, crossed-swords, dragon-head,
+   wizard-staff, broadsword, bow-arrow, scroll-unfurled,
+   potion-ball, health-potion, crown, laurel-crown, knight-banner,
+   holy-symbol, music-spell, fist, claw-hammer.
+
+4. THE CAPTAIN'S PICTURE — captain-rick-pointing.jpg
+   Captain Rick's own picture, from his own picture library,
+   placed by his order. His to use.
+
+WHAT DID *NOT* COME HOME, AND WHY
+- Wizards of the Coast's book art, logos, and trade dress: theirs,
+  not in the SRD, not used. Nothing from the published books beyond
+  the SRD 5.1 was taken.
+- OpenGameArt portrait packs: the sweep found CC0 collections, but
+  no single pack's license could be verified file-by-file in the
+  time on the bench, so no outside portrait art rides in this
+  build. The panel's face is the Captain's own picture and the
+  game-icons set above. (An honest gap, named, not papered over.)
