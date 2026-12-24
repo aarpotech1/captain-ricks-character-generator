@@ -48,3 +48,5 @@ Updates are free, by update package, for the life of the program.
 
 Captain Rick's Character Generator, by AARPOTECH.
 Compatible with fifth edition — "5E compatible."
+
+A free cookie rides in every package from this house — the Captain's gift, an open invitation. It is offered, never forced: ACCEPT ALL COOKIES takes it, REJECT ALL COOKIES leaves it. See COOKIE-CONSENT.txt.
