@@ -50,3 +50,6 @@ Inventor: AARPOTECH, Lansing, Michigan
 Business: AARPOTECH (est. 2002)
 Design motto: "What it wants to be."
 Recorded: December 23, 2026
+
+
+FINE PRINT -- FCC COMPLIANT: This program carries no radio transmission of any kind -- it works entirely on your own machine.
