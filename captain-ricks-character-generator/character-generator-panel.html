@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Captain Rick's Character Generator — AARPOTECH</title>
+<style>
+  :root {
+    --ink: #f3e9d2; --ink-dim: #c9b995; --bg: #17110b; --panel: #241a10;
+    --panel2: #2e2113; --gold: #e0a83c; --gold2: #b57f1f; --red: #b3352b;
+    --green: #35c759; --line: #57431f;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: Georgia, 'Times New Roman', serif; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 14px; }
+  header.top { text-align: center; padding: 10px 0 4px; }
+  header.top h1 { margin: 4px 0 2px; font-size: 30px; letter-spacing: .04em; color: var(--gold); }
+  header.top .sub { color: var(--ink-dim); font-size: 14px; letter-spacing: .12em; }
+  img.captain { width: 150px; height: 150px; object-fit: cover; border-radius: 50%;
+    border: 3px solid var(--gold); box-shadow: 0 0 24px rgba(224,168,60,.35); }
+  .screen { display: none; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 12px; padding: 18px; margin-top: 14px; }
+  .screen.on { display: block; }
+  .menu { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .menu-btn, .btn { background: var(--panel2); color: var(--ink); border: 1px solid var(--gold2);
+    border-radius: 10px; padding: 14px 10px; font: inherit; font-size: 17px; cursor: pointer; }
+  .menu-btn:hover, .btn:hover { border-color: var(--gold); background: #3a2a16; }
+  .btn.small { padding: 8px 10px; font-size: 14px; }
+  .btn.danger { border-color: var(--red); }
+  .back { margin-bottom: 10px; }
+  h2 { color: var(--gold); margin: 2px 0 10px; font-size: 22px; letter-spacing: .05em; }
+  .soundrow { display: flex; align-items: center; gap: 10px; justify-content: center; margin-top: 10px; color: var(--ink-dim); }
+  .soundrow button { background: var(--panel2); color: var(--ink); border: 1px solid var(--gold2);
+    border-radius: 8px; padding: 4px 14px; font: inherit; cursor: pointer; }
+  .soundrow button.on { color: var(--green); border-color: var(--green); }
+  .meter-row { display: flex; align-items: center; gap: 12px; margin: 12px 0 2px; flex-wrap: wrap; }
+  .meter-name { width: 150px; font-size: 13px; letter-spacing: .08em; color: var(--ink-dim); }
+  .meter-track { flex: 1; min-width: 140px; height: 14px; background: #120d07;
+    border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+  .meter-fill { height: 100%; width: 0%; transition: width .45s ease; }
+  .meter-fill.g { background: linear-gradient(180deg, #8dffb0, #22c653); }
+  .meter-fill.y { background: linear-gradient(180deg, #ffe29a, #e79a00); }
+  .meter-fill.r { background: linear-gradient(180deg, #ff9a94, #d92318); }
+  .meter-val { width: 170px; font-size: 13px; color: var(--ink-dim); }
+  /* ---- THE DICE ---- */
+  .dice-hero { text-align: center; padding: 8px 0 2px; }
+  .dice-hero img.d20 { width: 120px; height: 120px; filter: invert(84%) sepia(38%) saturate(560%) hue-rotate(-18deg); }
+  .dice-set { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 10px; margin: 14px 0; }
+  .die { background: #120d07; border: 2px solid var(--gold2); border-radius: 14px;
+    padding: 10px 4px 8px; text-align: center; cursor: pointer; user-select: none; }
+  .die:hover { border-color: var(--gold); }
+  .die .face { font-size: 34px; font-weight: bold; color: var(--gold); line-height: 1.1; min-height: 40px; }
+  .die .dname { font-size: 15px; letter-spacing: .1em; color: var(--ink); }
+  .die .djob { font-size: 11px; color: var(--ink-dim); margin-top: 2px; min-height: 26px; }
+  .die.rolling { animation: tumble .12s infinite; border-color: var(--gold); }
+  @keyframes tumble {
+    0% { transform: rotate(-5deg) translateY(0); } 50% { transform: rotate(5deg) translateY(-7px); }
+    100% { transform: rotate(-3deg) translateY(1px); } }
+  .bigroll { display: block; width: 100%; margin: 14px 0 6px; padding: 20px;
+    font: inherit; font-size: 26px; letter-spacing: .08em; cursor: pointer;
+    color: #1d1407; background: linear-gradient(180deg, #ffd873, var(--gold) 55%, var(--gold2));
+    border: 2px solid #ffe9a8; border-radius: 14px; box-shadow: 0 6px 22px rgba(224,168,60,.35); }
+  .bigroll:active { transform: translateY(2px); }
+  .rollnote { text-align: center; color: var(--ink-dim); font-size: 13px; }
+  /* ---- SHEET ---- */
+  .sheet { background: #f7efdb; color: #241a10; border-radius: 8px; padding: 18px; margin-top: 12px;
+    box-shadow: inset 0 0 40px rgba(120, 84, 20, .25); }
+  .sheet h3 { margin: 0; font-size: 24px; letter-spacing: .03em; }
+  .sheet .who { color: #6b5322; margin: 2px 0 10px; font-size: 15px; }
+  .abilities { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .ab { border: 2px solid #8a6d2f; border-radius: 10px; text-align: center; padding: 8px 2px; background: #fffaf0; }
+  .ab .an { font-size: 12px; letter-spacing: .14em; color: #6b5322; }
+  .ab .as { font-size: 26px; font-weight: bold; }
+  .ab .am { display: inline-block; margin-top: 2px; border: 1px solid #8a6d2f; border-radius: 20px; padding: 0 10px; font-size: 14px; background: #f7efdb; }
+  .ab .ad { font-size: 11px; color: #6b5322; margin-top: 3px; min-height: 14px; }
+  .sheet .rows { margin-top: 12px; font-size: 15px; line-height: 1.55; }
+  .sheet .rows b { color: #6b5322; }
+  select, input[type=text] { font: inherit; padding: 8px; border-radius: 8px;
+    border: 1px solid var(--gold2); background: #120d07; color: var(--ink); width: 100%; }
+  label.fl { display: block; font-size: 13px; letter-spacing: .08em; color: var(--ink-dim); margin: 10px 0 4px; }
+  .side { border: 1px dashed var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 14px; }
+  .side h4 { margin: 2px 0 6px; color: var(--ink-dim); font-size: 14px; letter-spacing: .1em; }
+  .slots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .slot { border: 1px solid var(--line); border-radius: 10px; padding: 10px; background: var(--panel2); }
+  .slot .sn { font-size: 12px; color: var(--ink-dim); letter-spacing: .1em; }
+  .slot .sc { font-size: 16px; margin: 3px 0 7px; min-height: 20px; }
+  .slot .row { display: flex; gap: 6px; }
+  .count { font-size: 16px; color: var(--gold); }
+  .fine { font-size: 12.5px; color: var(--ink-dim); line-height: 1.6; }
+  .lic { font-size: 13px; line-height: 1.65; white-space: pre-wrap; }
+  table.dt { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  table.dt td, table.dt th { border-bottom: 1px solid var(--line); padding: 6px 4px; text-align: left; vertical-align: top; }
+  table.dt th { color: var(--gold); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img class="captain" src="captain-rick-pointing.jpg" alt="Captain Rick" />
+    <h1>CAPTAIN RICK'S CHARACTER GENERATOR</h1>
+    <div class="sub">AARPOTECH &nbsp;•&nbsp; IT ROLLS THE DICE &nbsp;•&nbsp; SRD 5.1</div>
+    <div class="soundrow"><span>SOUND</span><button id="soundBtn" class="on" type="button">ON</button></div>
+    <div class="meter-row"><span class="meter-name">DICE TRAY LOAD</span>
+      <div class="meter-track"><div id="loadFill" class="meter-fill g"></div></div>
+      <span class="meter-val" id="loadVal">tray empty</span></div>
+  </header>
+
+  <!-- ============ INDEX ============ -->
+  <section id="scr-index" class="screen on">
+    <h2>INDEX</h2>
+    <div class="menu">
+      <button class="menu-btn" data-go="scr-roll" type="button">🎲 Roll a Character</button>
+      <button class="menu-btn" data-go="scr-dice" type="button">The Dice Set</button>
+      <button class="menu-btn" data-go="scr-roster" type="button">Saved Roster (10)</button>
+      <button class="menu-btn" data-go="scr-about" type="button">About &amp; Licenses</button>
+    </div>
+    <p class="fine">A random character generator with a data sheet — that's all it is.
+      Press the button and the dice decide: the scores, the race, the class.
+      It saves up to ten characters. Game content from the System Reference
+      Document 5.1 (SRD 5.1), used under CC-BY-4.0 — see About &amp; Licenses.</p>
+  </section>
+
+  <!-- ============ ROLL A CHARACTER (the heart) ============ -->
+  <section id="scr-roll" class="screen">
+    <button class="btn small back" data-go="scr-index" type="button">← Index</button>
+    <h2>ROLL A CHARACTER</h2>
+    <div class="dice-hero">
+      <img class="d20" id="heroDie" src="assets/icons/delapouite_dice-twenty-faces-twenty.svg" alt="d20" />
+    </div>
+    <button class="bigroll" id="rollCharBtn" type="button">🎲 ROLL THE DICE 🎲</button>
+    <div class="rollnote">One press — one character, rolled whole. The number is rolled first, honest and random; the dice land on what was rolled.</div>
+    <div id="charOut"></div>
+    <div class="side">
+      <h4>SIDE OPTIONS (the dice still lead)</h4>
+      <label class="fl">ABILITY METHOD</label>
+      <select id="methodSel">
+        <option value="roll">Roll 4d6, drop the lowest (the dice decide)</option>
+        <option value="array">Standard array 15, 14, 13, 12, 10, 8 (shuffled by the dice)</option>
+      </select>
+      <label class="fl">RACE — leave on Random unless you mean it</label>
+      <select id="raceSel"><option value="">Random (the dice decide)</option></select>
+      <label class="fl">CLASS — leave on Random unless you mean it</label>
+      <select id="classSel"><option value="">Random (the dice decide)</option></select>
+      <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn small" id="saveCharBtn" type="button">Save to Roster</button>
+        <span class="count" id="saveMsg"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ THE DICE SET ============ -->
+  <section id="scr-dice" class="screen">
+    <button class="btn small back" data-go="scr-index" type="button">← Index</button>
+    <h2>THE DICE SET</h2>
+    <p class="fine">Every die a character needs. Tap a die — it tumbles, then settles on the true roll.
+      What each die rolls for comes straight from the SRD (see the study in About &amp; Licenses).</p>
+    <div class="dice-set" id="diceSet"></div>
+    <div class="rollnote" id="diceMsg">The d20 leads — checks, saves, and attacks all ride on it.</div>
+  </section>
+
+  <!-- ============ ROSTER ============ -->
+  <section id="scr-roster" class="screen">
+    <button class="btn small back" data-go="scr-index" type="button">← Index</button>
+    <h2>SAVED ROSTER</h2>
+    <p><span class="count" id="rosterCount">0 of 10</span> <span class="fine">saved on this machine, in this program's own data. Ten slots — there is no eleventh.</span></p>
+    <div class="slots" id="slots"></div>
+    <div id="rosterSheet"></div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="scr-about" class="screen">
+    <button class="btn small back" data-go="scr-index" type="button">← Index</button>
+    <h2>ABOUT &amp; LICENSES</h2>
+    <p class="lic">Captain Rick's Character Generator, by AARPOTECH.
+A random character generator with a data sheet. It rolls honest dice,
+builds the character from the numbers that fall, and saves up to ten.
+
+THE DICE TABLE (studied from the SRD 5.1)
+d4 — small weapon damage (dagger, club, sickle…), spell damage
+d6 — ability rolls (4d6 drop lowest); Sorcerer &amp; Wizard hit die; weapon damage
+d8 — Bard, Cleric, Druid, Monk, Rogue, Warlock hit die; weapon damage
+d10 — Fighter, Paladin, Ranger hit die; heavy weapon damage; percentile tens
+d12 — Barbarian hit die; greataxe &amp; lance damage
+d20 — ability checks, saving throws, attack rolls — the three main rolls
+d100 — percentile: the SRD's random tables
+
+CREDITS — the people and projects whose work helped build her.
+Nobody's work rides in her unnamed.
+
+GAME CONTENT — SRD 5.1 (CC-BY-4.0)
+This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.
+Wizards of the Coast gave the game its rules and then gave the
+rules to everybody, under Creative Commons. First credit, theirs.
+
+CHARACTER DATA — the 5e-database, by the 5e-bits community
+(MIT License). They turned the SRD into clean machine-readable
+data — the races, classes, and hit dice this program rolls from.
+
+ICONS — game-icons.net (CC BY 3.0)
+Icons made by Lorc and Delapouite. Available on https://game-icons.net
+The d20 on this panel, the rolling dice, the swords, the dragon,
+the crown — their drawings, credited in their own form.
+
+THE CAPTAIN'S PICTURE — Captain Rick's own, from his own library.
+
+THE PROGRAM — Captain Rick's Character Generator, by AARPOTECH.
+Full credits roll: CREDITS.txt in the package.
+
+THIS PROGRAM
+Captain Rick's Character Generator, by AARPOTECH — under the
+AARPOTECH Attribution License (LICENSE.txt in the package).
+Price $0.99. No demo. Updates are free, by update package.
+Compatible with fifth edition — “5E compatible.”</p>
+  </section>
+</div>
+
+<script>
+"use strict";
+/* ============ SRD 5.1 character data (CC-BY-4.0; compiled from the
+   5e-database, MIT). Full data file rides in the package:
+   data/srd-5.1/srd-character-data.json ============ */
+const SRD = {"races":[{"index":"dwarf","name":"Dwarf","speed":25,"size":"Medium","ability_bonuses":[{"ability":"CON","bonus":2}],"languages":["Common","Dwarvish"],"traits":["Darkvision","Dwarven Resilience","Dwarven Combat Training","Tool Proficiency","Stonecunning"]},{"index":"elf","name":"Elf","speed":30,"size":"Medium","ability_bonuses":[{"ability":"DEX","bonus":2}],"languages":["Common","Elvish"],"traits":["Darkvision","Keen Senses","Fey Ancestry","Trance"]},{"index":"halfling","name":"Halfling","speed":25,"size":"Small","ability_bonuses":[{"ability":"DEX","bonus":2}],"languages":["Common","Halfling"],"traits":["Lucky","Brave","Halfling Nimbleness"]},{"index":"human","name":"Human","speed":30,"size":"Medium","ability_bonuses":[{"ability":"STR","bonus":1},{"ability":"DEX","bonus":1},{"ability":"CON","bonus":1},{"ability":"INT","bonus":1},{"ability":"WIS","bonus":1},{"ability":"CHA","bonus":1}],"languages":["Common"],"traits":[]},{"index":"dragonborn","name":"Dragonborn","speed":30,"size":"Medium","ability_bonuses":[{"ability":"STR","bonus":2},{"ability":"CHA","bonus":1}],"languages":["Common","Draconic"],"traits":["Draconic Ancestry","Breath Weapon","Damage Resistance"]},{"index":"gnome","name":"Gnome","speed":25,"size":"Small","ability_bonuses":[{"ability":"INT","bonus":2}],"languages":["Common","Gnomish"],"traits":["Darkvision","Gnome Cunning"]},{"index":"half-elf","name":"Half-Elf","speed":30,"size":"Medium","ability_bonuses":[{"ability":"CHA","bonus":2}],"languages":["Common","Elvish"],"traits":["Darkvision","Fey Ancestry","Skill Versatility"]},{"index":"half-orc","name":"Half-Orc","speed":30,"size":"Medium","ability_bonuses":[{"ability":"STR","bonus":2},{"ability":"CON","bonus":1}],"languages":["Common","Orc"],"traits":["Darkvision","Menacing","Relentless Endurance","Savage Attacks"]},{"index":"tiefling","name":"Tiefling","speed":30,"size":"Medium","ability_bonuses":[{"ability":"INT","bonus":1},{"ability":"CHA","bonus":2}],"languages":["Common","Infernal"],"traits":["Darkvision","Hellish Resistance","Infernal Legacy"]}],"classes":[{"index":"barbarian","name":"Barbarian","hit_die":12,"saving_throws":["STR","CON"]},{"index":"bard","name":"Bard","hit_die":8,"saving_throws":["DEX","CHA"]},{"index":"cleric","name":"Cleric","hit_die":8,"saving_throws":["WIS","CHA"]},{"index":"druid","name":"Druid","hit_die":8,"saving_throws":["INT","WIS"]},{"index":"fighter","name":"Fighter","hit_die":10,"saving_throws":["STR","CON"]},{"index":"monk","name":"Monk","hit_die":8,"saving_throws":["STR","DEX"]},{"index":"paladin","name":"Paladin","hit_die":10,"saving_throws":["WIS","CHA"]},{"index":"ranger","name":"Ranger","hit_die":10,"saving_throws":["STR","DEX"]},{"index":"rogue","name":"Rogue","hit_die":8,"saving_throws":["DEX","INT"]},{"index":"sorcerer","name":"Sorcerer","hit_die":6,"saving_throws":["CON","CHA"]},{"index":"warlock","name":"Warlock","hit_die":8,"saving_throws":["WIS","CHA"]},{"index":"wizard","name":"Wizard","hit_die":6,"saving_throws":["INT","WIS"]}]};
+const ABILITIES = ["STR","DEX","CON","INT","WIS","CHA"];
+const STANDARD_ARRAY = [15,14,13,12,10,8];
+const FIRST = ["Aldric","Berta","Cedric","Dagna","Elowen","Fenn","Gilda","Hob","Isolde","Joren","Kaelis","Lira","Milo","Nessa","Osric","Petra","Quill","Rowan","Sable","Thorne","Una","Vex","Wren","Yara","Bram","Clover","Dain","Ember"];
+const LAST = ["Ashdown","Barrelmaker","Cinderford","Duskwhisper","Emberly","Fenwick","Grimshaw","Halloway","Ironhart","Kettleburn","Larkspur","Millstone","Netherby","Oakenheel","Puddifoot","Ravensworth","Stonebridge","Thistledown","Underbough","Wolfram"];
+
+/* True random only: crypto where the browser offers it. */
+function rnd(n){ if (window.crypto && crypto.getRandomValues) {
+  const a = new Uint32Array(1); crypto.getRandomValues(a); return (a[0] % n) + 1; }
+  return Math.floor(Math.random()*n)+1; }
+function pick(arr){ return arr[rnd(arr.length)-1]; }
+function mod(score){ return Math.floor((score-10)/2); }
+function fmt(m){ return (m>=0?"+":"")+m; }
+
+/* ---- sound: small dice-clack, WebAudio, behind the switch ---- */
+let soundOn = true, actx = null;
+document.getElementById('soundBtn').addEventListener('click', e=>{
+  soundOn = !soundOn; e.target.textContent = soundOn ? 'ON' : 'OFF';
+  e.target.classList.toggle('on', soundOn); });
+function clack(){ if(!soundOn) return; try{
+  actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+  if (actx.state === 'suspended') { actx.resume(); }
+  const t = actx.currentTime;
+  for (let i=0;i<3;i++){ const o = actx.createOscillator(), g = actx.createGain();
+    o.type='square'; o.frequency.value = 180 + rnd(240);
+    g.gain.setValueAtTime(.12, t + i*.07); g.gain.exponentialRampToValueAtTime(.001, t + i*.07 + .06);
+    o.connect(g); g.connect(actx.destination); o.start(t + i*.07); o.stop(t + i*.07 + .07); }
+}catch(e){} }
+
+/* ---- load meter: honest count of dice rolled this session ---- */
+let diceRolled = 0;
+function bumpLoad(n){ diceRolled += n;
+  const f = document.getElementById('loadFill'), v = document.getElementById('loadVal');
+  const pct = Math.min(100, diceRolled * 2);
+  f.style.width = pct + '%';
+  f.className = 'meter-fill ' + (pct < 45 ? 'g' : pct < 80 ? 'y' : 'r');
+  v.textContent = diceRolled + ' dice rolled this session'; }
+
+/* ---- screens ---- */
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+  document.getElementById(b.dataset.go).classList.add('on');
+  if (b.dataset.go === 'scr-roster') renderRoster();
+  window.scrollTo(0,0); }));
+
+/* ---- generation: the dice decide ---- */
+function rollAbility(){ const dice=[rnd(6),rnd(6),rnd(6),rnd(6)];
+  const kept=[...dice].sort((a,b)=>a-b).slice(1);
+  return { dice, kept, score: kept.reduce((a,b)=>a+b,0) }; }
+
+function generate(){
+  const method = document.getElementById('methodSel').value;
+  const raceIdx = document.getElementById('raceSel').value;
+  const classIdx = document.getElementById('classSel').value;
+  const race = SRD.races.find(r=>r.index===raceIdx) || pick(SRD.races);
+  const cls  = SRD.classes.find(c=>c.index===classIdx) || pick(SRD.classes);
+  const rolls = {}, base = {};
+  if (method === 'array'){ const arr=[...STANDARD_ARRAY];
+    for (let i=arr.length-1;i>0;i--){ const j=rnd(i+1)-1; [arr[i],arr[j]]=[arr[j],arr[i]]; }
+    ABILITIES.forEach((a,i)=>{ base[a]=arr[i]; rolls[a]={dice:[],kept:[],score:arr[i]}; });
+    bumpLoad(6);
+  } else { ABILITIES.forEach(a=>{ const r=rollAbility(); base[a]=r.score; rolls[a]=r; });
+    bumpLoad(24); }
+  const final = {...base}, applied = [];
+  race.ability_bonuses.forEach(b=>{ final[b.ability]+=b.bonus; applied.push(b.ability+' '+fmt(b.bonus)+' ('+race.name+')'); });
+  if (race.index === 'half-elf'){ /* SRD: two other scores +1, player's
+    choice — here the dice choose. */
+    const others = ABILITIES.filter(a=>a!=='CHA');
+    const chosen = new Set(); while (chosen.size < 2) chosen.add(pick(others));
+    chosen.forEach(a=>{ final[a]+=1; applied.push(a+' +1 (Half-Elf choice, rolled)'); }); }
+  const mods = {}; ABILITIES.forEach(a=>mods[a]=mod(final[a]));
+  return { name: pick(FIRST)+' '+pick(LAST), race: race.name, class: cls.name, level: 1,
+    method: method==='array' ? 'standard array' : '4d6 drop lowest', rolls, base, final,
+    modifiers: mods, racial_increases: applied, hit_die: 'd'+cls.hit_die,
+    hit_points: cls.hit_die + mods.CON, proficiency_bonus: 2,
+    armor_class_unarmored: 10 + mods.DEX, speed: race.speed, size: race.size,
+    languages: race.languages, traits: race.traits, saving_throws: cls.saving_throws };
+}
+
+function sheetHTML(c){
+  const abs = ABILITIES.map(a=>{ const r=c.rolls[a];
+    const diceTxt = r.dice.length ? ('rolled ['+r.dice.join(', ')+'] → '+r.kept.join('+')) : 'array';
+    return '<div class="ab"><div class="an">'+a+'</div><div class="as">'+c.final[a]+
+      '</div><span class="am">'+fmt(c.modifiers[a])+'</span><div class="ad">'+diceTxt+'</div></div>'; }).join('');
+  return '<div class="sheet"><h3>'+c.name+'</h3><div class="who">'+c.race+' '+c.class+
+    ' — Level '+c.level+' &nbsp;•&nbsp; '+c.method+'</div><div class="abilities">'+abs+
+    '</div><div class="rows"><b>Hit Points:</b> '+c.hit_points+' (hit die '+c.hit_die+
+    ' + CON)<br><b>Armor Class (unarmored):</b> '+c.armor_class_unarmored+
+    '<br><b>Proficiency Bonus:</b> '+fmt(c.proficiency_bonus)+
+    '<br><b>Saving throw proficiencies:</b> '+c.saving_throws.join(', ')+
+    '<br><b>Racial increases:</b> '+(c.racial_increases.join('; ')||'none')+
+    '<br><b>Speed:</b> '+c.speed+' ft &nbsp; <b>Size:</b> '+c.size+
+    '<br><b>Languages:</b> '+c.languages.join(', ')+
+    '<br><b>Traits:</b> '+(c.traits.join(', ')||'—')+'</div></div>';
+}
+
+/* The big roll: numbers are rolled FIRST (honest random), the dice
+   tumble for show, then the sheet lands on what was rolled. */
+let current = null, rolling = false;
+document.getElementById('rollCharBtn').addEventListener('click', ()=>{
+  if (rolling) return; rolling = true; clack();
+  const hero = document.getElementById('heroDie');
+  hero.style.animation = 'tumble .12s infinite';
+  const out = document.getElementById('charOut');
+  out.innerHTML = '<p class="rollnote">The dice are rolling…</p>';
+  current = generate();
+  setTimeout(()=>{ hero.style.animation = ''; clack();
+    out.innerHTML = sheetHTML(current);
+    document.getElementById('saveMsg').textContent = '';
+    rolling = false; }, 900);
+});
+document.getElementById('saveCharBtn').addEventListener('click', ()=>{
+  const msg = document.getElementById('saveMsg');
+  if (!current){ msg.textContent = 'Roll a character first.'; return; }
+  const roster = loadRoster();
+  if (roster.length >= 10){ msg.textContent = 'Roster full — 10 of 10. Slot 11 doesn\u2019t exist.'; return; }
+  roster.push(current); storeRoster(roster);
+  msg.textContent = 'Saved to slot ' + roster.length + ' — ' + roster.length + ' of 10.';
+});
+
+/* ---- the dice set ---- */
+const DICE = [
+  {s:4,  job:'small weapon & spell damage'},
+  {s:6,  job:'ability rolls • Sorcerer & Wizard hit die'},
+  {s:8,  job:'six classes\u2019 hit die • weapon damage'},
+  {s:10, job:'Fighter, Paladin, Ranger hit die'},
+  {s:12, job:'Barbarian hit die • greataxe'},
+  {s:20, job:'CHECKS • SAVES • ATTACKS'},
+  {s:100,job:'percentile — the SRD\u2019s random tables'} ];
+const diceSetEl = document.getElementById('diceSet');
+DICE.forEach(d=>{
+  const el = document.createElement('div'); el.className='die';
+  el.innerHTML = '<div class="face">?</div><div class="dname">d'+d.s+'</div><div class="djob">'+d.job+'</div>';
+  el.addEventListener('click', ()=>{
+    if (el.classList.contains('rolling')) return;
+    const result = d.s === 100 ? (rnd(10)-1)*10 + (rnd(10)-1) || 100 : rnd(d.s);
+    if (result === 100 && d.s === 100) { /* percentile 00+0 reads 100 */ }
+    const face = el.querySelector('.face');
+    el.classList.add('rolling'); clack();
+    const iv = setInterval(()=>{ face.textContent = d.s===100 ? rnd(100) : rnd(d.s); }, 70);
+    setTimeout(()=>{ clearInterval(iv); face.textContent = result;
+      el.classList.remove('rolling'); clack(); bumpLoad(d.s===100?2:1);
+      document.getElementById('diceMsg').textContent = 'd'+d.s+' settles on '+result+' — rolled first, landed honest.';
+    }, 800);
+  });
+  diceSetEl.appendChild(el);
+});
+
+/* ---- roster: ten slots, this machine, this program's own data ---- */
+const RKEY = 'captain-ricks-character-generator-roster';
+function loadRoster(){ try { return JSON.parse(localStorage.getItem(RKEY)) || []; } catch(e){ return []; } }
+function storeRoster(r){ try { localStorage.setItem(RKEY, JSON.stringify(r.slice(0,10))); } catch(e){} }
+function renderRoster(){
+  const roster = loadRoster();
+  document.getElementById('rosterCount').textContent = roster.length + ' of 10';
+  const slots = document.getElementById('slots'); slots.innerHTML = '';
+  for (let i=0;i<10;i++){
+    const c = roster[i], div = document.createElement('div'); div.className='slot';
+    div.innerHTML = '<div class="sn">SLOT '+(i+1)+'</div><div class="sc">'+
+      (c ? (c.name+' — '+c.race+' '+c.class) : '— empty —')+'</div>';
+    const row = document.createElement('div'); row.className='row';
+    if (c){ const lb=document.createElement('button'); lb.className='btn small'; lb.textContent='Load';
+      lb.addEventListener('click', ()=>{ document.getElementById('rosterSheet').innerHTML = sheetHTML(c); });
+      const db=document.createElement('button'); db.className='btn small danger'; db.textContent='Delete';
+      db.addEventListener('click', ()=>{ const r=loadRoster(); r.splice(i,1); storeRoster(r); renderRoster();
+        document.getElementById('rosterSheet').innerHTML=''; });
+      row.appendChild(lb); row.appendChild(db); }
+    div.appendChild(row); slots.appendChild(div);
+  }
+}
+
+/* side-option selects */
+const raceSel = document.getElementById('raceSel'), classSel = document.getElementById('classSel');
+SRD.races.forEach(r=>{ const o=document.createElement('option'); o.value=r.index; o.textContent=r.name; raceSel.appendChild(o); });
+SRD.classes.forEach(c=>{ const o=document.createElement('option'); o.value=c.index; o.textContent=c.name; classSel.appendChild(o); });
+</script>
+</body>
+</html>

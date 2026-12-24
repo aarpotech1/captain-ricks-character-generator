@@ -1,0 +1,57 @@
+CREDITS — CAPTAIN RICK'S CHARACTER GENERATOR
+Every person and project whose work helped build her, named with
+what they gave and under what license. Nobody's work rides in her
+unnamed. (Ordered by the Captain, Dec 23, 2026.)
+
+=====================================================================
+1. THE GAME — Wizards of the Coast LLC
+   Gave: the System Reference Document 5.1 (SRD 5.1) — the races,
+   classes, abilities, dice rules, and mechanics this program is
+   built on — released to everybody under Creative Commons.
+   License: CC-BY-4.0.
+   Their required attribution, verbatim:
+   "This work includes material taken from the System Reference
+   Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC and
+   available at https://dnd.wizards.com/resources/systems-reference-document.
+   The SRD 5.1 is licensed under the Creative Commons Attribution
+   4.0 International License available at
+   https://creativecommons.org/licenses/by/4.0/legalcode."
+   (Also in SRD-ATTRIBUTION.txt. No other attribution to Wizards
+   is added, as the SRD asks.)
+
+2. THE DATA — the 5e-database, by the 5e-bits community
+   Gave: the SRD 5.1 in clean machine-readable JSON — the races,
+   classes, ability increases, hit dice, saving throws, weapons
+   and spells studied and rolled from.
+   License: MIT (© 2018–2020 Adrian Padua, Christopher Ward, and
+   contributors — full text at data/srd-5.1/5E-DATABASE-MIT-LICENSE.txt).
+   Source: github.com/5e-bits/5e-database
+
+3. THE ICONS — game-icons.net
+   Gave: the dice and fantasy icons on the panel — the d20, the
+   rolling dice, crossed swords, dragon head, wizard staff,
+   broadsword, bow and arrow, scroll, potions, crown, laurel,
+   knight banner, holy symbol, music spell, fist, claw hammer
+   (18 icons, assets/icons/).
+   License: CC BY 3.0, in the form the authors ask:
+   "Icons made by Lorc and Delapouite. Available on
+   https://game-icons.net"
+   Full contributor list: assets/icons/GAME-ICONS-LICENSE.txt.
+
+4. THE FACE — Captain Rick
+   Gave: the Captain's picture on the panel (captain-rick-pointing.jpg),
+   from his own picture library, by his order. His own.
+
+5. THE PROGRAM — AARPOTECH
+   The generator, the panel, the dice work, the roster, and the
+   build itself: Captain Rick's Character Generator, by AARPOTECH,
+   under the AARPOTECH Attribution License (LICENSE.txt).
+
+WHAT IS *NOT* CREDITED, BECAUSE IT IS NOT IN HERE
+- No Wizards of the Coast book art, logos, or trade dress — theirs,
+  never taken.
+- No OpenGameArt portraits — the sweep found CC0 collections, but
+  no pack's license verified file-by-file on this bench, so none
+  rides in her. Named here so the gap is honest.
+
+UPDATE +0.1 — NOTES & CREDITS UPDATE, December 23, 2026: her compiled notes (COMPILED-NOTES.txt) folded into her papers. her papers record this as the +0.1 Notes & Credits Update (no version number stood on her papers to bump).

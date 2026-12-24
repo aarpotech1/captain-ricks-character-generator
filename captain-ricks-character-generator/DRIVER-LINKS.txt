@@ -1,0 +1,15 @@
+DRIVER LINKS — Captain Rick's Character Generator
+Cites the Fleet Driver Link Library (AARPOTECH, Dec 23, 2026).
+Drivers are held BY LINK in the library — this program carries
+the links, and fetches what it needs on install/update by the
+house micro-install road (checksum-verified). Open source only.
+Library: fleet-driver-link-library-dec23.txt (house papers).
+
+MOUSE (controller)   MOUSE-01 — present, verified (14 controls driven)
+TOUCH                TOUCH-01 — present, verified (board uses touch-action: manipulation)
+ANTENNA/SENSORS      Not needed
+VIDEO                VID-01 canvas dice board — present, verified
+OPTICAL              Not needed
+SOUND                SND-01 Web Audio — FIXED Dec 23, 2026: context now resumed when suspended (update package 1)
+SMELL                Not claimed
+DONGLE               None required

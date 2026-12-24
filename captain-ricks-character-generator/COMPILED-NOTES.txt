@@ -1,0 +1,97 @@
+THE CAPTAIN'S COMPILED NOTES — CAPTAIN RICK'S CHARACTER GENERATOR
+====================================================================
+Compiled and edited under the Captain's Notes Law (December 23,
+2026): "All my notes will be compiled and edited and accordingly
+distributed through each file." The Captain's own notes for this
+build, gathered from the loose note papers in this folder into
+one record, distributed with the build's papers. Each note stands
+under its own name below; the originals remain in the folder as
+the working papers. Credits and thanks for this build stand in
+CREDITS.txt in this folder.
+
+Compiled from:
+  - DICE-AND-RULES-STUDY.txt
+====================================================================
+
+
+
+--------------------------------------------------------------------
+SOURCE NOTE: DICE-AND-RULES-STUDY.txt
+--------------------------------------------------------------------
+
+THE STUDY — DICE, GAME PIECES, AND RULES
+Read from the downloaded library before the build hardened, per the
+Captain's order (Dec 23, 2026). Sources studied: the SRD 5.1 document
+itself (SRD_CC_v5.1.pdf, Legal Information page: CC-BY-4.0) and the
+5e-database SRD 5.1 JSON (MIT License), both in data/srd-5.1/.
+
+=====================================================================
+THE DICE TABLE — die -> what it rolls for (all traced to the SRD)
+=====================================================================
+d4    Weapon damage for the small blades and tools of the SRD list:
+      club, dagger, dart, light hammer, sickle, sling, whip (1d4).
+      Also spell damage and healing in the SRD spell list.
+d6    Ability generation: roll 4d6, drop the lowest, six times.
+      Hit die of the Sorcerer and the Wizard (1d6 per level).
+      Damage for many weapons: handaxe, javelin, mace, shortsword,
+      spear, scimitar, shortbow, hand crossbow (1d6); greatsword and
+      maul roll 2d6. Sneak Attack dice (rogue) are d6s.
+d8    Hit die of Bard, Cleric, Druid, Monk, Rogue, Warlock (1d8).
+      Damage: battleaxe, flail, longbow, longsword, morningstar,
+      rapier, war pick, warhammer, light crossbow, greatclub (1d8).
+d10   Hit die of Fighter, Paladin, Ranger (1d10).
+      Damage: heavy crossbow, glaive, halberd, pike (1d10).
+      One half of the percentile roll (the tens die).
+d12   Hit die of the Barbarian (1d12) — the biggest hit die in the SRD.
+      Damage: greataxe and lance (1d12).
+d20   THE die of the game. The SRD names "the three main rolls of the
+      game" — ability checks, saving throws, and attack rolls — and
+      every one of them is a d20 roll plus a modifier. Advantage and
+      disadvantage: roll two d20s, take the higher (advantage) or the
+      lower (disadvantage). Death saving throws are d20s.
+d100  Percentile dice (a pair of d10s, or one d100): the SRD's random
+      tables — wild magic surges, reincarnation, treasure and effect
+      tables all read "roll a d100 and consult the table."
+
+=====================================================================
+THE GAME PIECES (what the SRD package actually contains)
+=====================================================================
+- 9 races: Dwarf, Elf, Halfling, Human, Dragonborn, Gnome, Half-Elf,
+  Half-Orc, Tiefling — each with ability increases, speed, size,
+  languages, and traits.
+- 12 classes: Barbarian, Bard, Cleric, Druid, Fighter, Monk, Paladin,
+  Ranger, Rogue, Sorcerer, Warlock, Wizard — each with its hit die,
+  saving-throw proficiencies, and class features by level.
+- 6 abilities (STR, DEX, CON, INT, WIS, CHA), 18 skills tied to them,
+  equipment (incl. the 36-weapon damage table above), spells, feats,
+  backgrounds, conditions, monsters — the full SRD 5.1 shelf. The
+  generator uses the character-making slice: races, classes, abilities.
+
+=====================================================================
+THE RULES THE GENERATOR IMPLEMENTS (each traced)
+=====================================================================
+1. Ability scores: roll 4d6 and take the total of the highest three,
+   six times — or take the standard array 15, 14, 13, 12, 10, 8.
+   (SRD 5.1, character creation / ability scores.)
+2. Racial ability increases are added AFTER the base scores.
+   (SRD 5.1, each race's "Ability Score Increase" trait; values from
+   the dataset's ability_bonuses, verified against the SRD text —
+   e.g. Dwarf: Constitution +2, read in the document itself.)
+3. Ability modifier = the SRD table: 1 -> -5, 2-3 -> -4, 4-5 -> -3,
+   6-7 -> -2, 8-9 -> -1, 10-11 -> +0, 12-13 -> +1, 14-15 -> +2,
+   16-17 -> +3, 18-19 -> +4, 20-21 -> +5 ... (SRD 5.1, "Ability
+   Scores and Modifiers" table, read verbatim in the document; the
+   formula floor((score-10)/2) reproduces the whole table.)
+4. Hit points at 1st level = the HIGHEST roll of the class hit die
+   + the Constitution modifier. (SRD 5.1, each class's "Hit Points
+   at 1st Level"; hit dice read from the class tables and matched
+   against the dataset, class by class.)
+5. Proficiency bonus at 1st level = +2. (SRD 5.1 class tables.)
+6. Unarmored Armor Class = 10 + Dexterity modifier.
+   (SRD 5.1, armor / AC rules.)
+7. Saving-throw proficiencies come from the class.
+   (SRD 5.1 class entries; dataset saving_throws fields.)
+
+What the generator does NOT do: levels past 1, spells, equipment
+shopping, backgrounds — the Captain's spec is the generator and the
+data sheet, nothing piled on. The saved roster holds ten characters.
